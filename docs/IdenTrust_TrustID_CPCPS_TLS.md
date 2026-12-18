@@ -1,11 +1,11 @@
 ---
 title: TLS Certificate Policy / Certification Practice Statement
 
-subtitle: Version 5.1.4
+subtitle: Version 5.1.5
 author:
   - IdenTrust Services LLC.
 
-date: November 16, 2026 at 17:00:00 MST
+date: December 18, 2026 at 14:00 MST
 
 copyright: Copyright © 2026 IdenTrust Services, LLC. All rights reserved.
 ---
@@ -43,7 +43,7 @@ D. This page must be included with every copy of the Policy.
 
 ### **1.2.1 Alphanumeric Identifier**
 
-The name of this CP-CPS which follows the [RFC 3647](https://www.ietf.org/rfc/rfc3647.txt) framework, is the "TrustID TLS Certificate Policy / Certificate Practice Statement", approved for publication on November 16, 2026 by the IdenTrust PMA.
+The name of this CP-CPS which follows the [RFC 3647](https://www.ietf.org/rfc/rfc3647.txt) framework, is the "TrustID TLS Certificate Policy / Certificate Practice Statement", approved for publication on December 18, 2026 by the IdenTrust PMA.
 
 The following table contains subsequent revisions: (Prior versions of IdenTrust CP, CPS and combined CP-CPS documents can be found in the "Policies -- Archived" Section of the [IdenTrust TrustID Document Library](https://www.identrust.com/support/documents/trustid)).
 
@@ -61,6 +61,7 @@ The following table contains subsequent revisions: (Prior versions of IdenTrust 
 | 5.1.2 | October 29, 2026 | Section 7.1.2.3 address jurisdictionLocalityName field|
 | 5.1.3 | November 15, 2026 | Section 7.1.2.3 address policyQualifier field|
 | 5.1.4 | November 16, 2026 | Section 3.2 match domain validation reuse to EVG |
+| 5.1.5 | December 18, 2026 | Section 7.1.2.2.1 allow reserved policy OIDs and 7.1.2.2.2 allow only reserved policy OIDs |
 
 ### **1.2.2 Object Identifier**
 
@@ -3269,7 +3270,7 @@ All TrustID Certificate contents and extensions are based on [RFC 5280](https://
 **_signatureAlgorithm:_** Encoded value must be byte-for-byte identical to the _tbsCertificate.signature_. \
 **_authorityKeyIdentifier:_** Presence: Yes; Critical: No; Contains only the _keyIdentifier_ field identical to the _subjectKeyIdentifer_ field of the Issuing CA. \
 **_basicConstraints:_** Presence: Yes; Critical: Yes; cA = True; May contain the _pathlenConstraint_ field. \
-**_certificatePolicies:_** Presence: Yes; Critical: No; Certificate Policy: Policy Identifier= anyPolicy {2.5.29.32.0}; Policy Qualifier Info: Policy Qualifier Id=id‐qt‐cps; Qualifier: HTTPS URL for the Issuing CA’s Certificate Policy; Policy Qualifier Info:[^3]; Policy Qualifier Id=User Notice; Qualifier: Notice Text=Subordinate CA text. \
+**_certificatePolicies:_** Presence: Yes; Critical: No; Certificate Policy: Policy Identifier= If Affiliate of the Issuing CA: anyPolicy {2.5.29.32.0} only. Otherwise: exactly one Reserved Certificate Policy Identifier from [Section 7.1.6](#716-certificate-policy-object-identifier), MAY include the corresponding IdenTrust Policy OID, anyPolicy MUST NOT be present; Policy Qualifier Info: Policy Qualifier Id=id‐qt‐cps; Qualifier: HTTPS URL for the Issuing CA’s Certificate Policy; Policy Qualifier Info:[^3]; Policy Qualifier Id=User Notice; Qualifier: Notice Text=Subordinate CA text. \
 **_crlDistributionPoints:_** Presence: Yes; Critical: No; Contains the HTTP URL of the CA's CRL service. \
 **_keyUsage:_** Presence: Yes; Critical: Yes; _DigitalSignature_; _keyCertSign_; _cRLSign_. \
 **_subjectKeyIdentifier:_** Presence: Yes; Critical: No; Set as defined within in [Section 4.2.1.2 of RFC 5280](https://tools.ietf.org/html/rfc5280#section-4.2.1.2). \
@@ -3289,7 +3290,7 @@ All TrustID Certificate contents and extensions are based on [RFC 5280](https://
 **_signatureAlgorithm:_** Encoded value must be byte-for-byte identical to the **_tbsCertificate.signature_**. \
 **_authorityKeyIdentifier:_** Presence: Yes; Critical: No; Contains only the **_keyIdentifier_** field identical to the _subjectKeyIdentifer_ field of the Issuing CA. \
 **_basicConstraints:_** Presence: Yes; Critical: Yes; cA = True; May contain the _pathlenConstraint_ field. \
-**_certificatePolicies:_** Presence: Yes; Critical: No; Certificate Policy: Policy Identifier= anyPolicy {2.5.29.32.0}. \
+**_certificatePolicies:_** Presence: Yes; Critical: No; Certificate Policy: Policy Identifier= Includes one or more policy identifiers as defined in Section 1.2.2. \
 **_crlDistributionPoints:_** Presence: Yes; Critical: No; Contains the HTTP URL of the CA's CRL service. \
 **_keyUsage:_** Presence: Yes; Critical: Yes; **_DigitalSignature_**; **_keyCertSign_**; **_cRLSign_**. \
 **_subjectKeyIdentifier:_** Presence: Yes; Critical: No; Set as defined within in [Section 4.2.1.2 of RFC 5280](https://tools.ietf.org/html/rfc5280#section-4.2.1.2). \
